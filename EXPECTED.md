@@ -1,6 +1,6 @@
 # EXPECTED · the matrix behind the gate
 
-Verifier: `uibc-core` 0.5.0 [PROPOSAL]. Generated: 2026-11-23 by `tools/make_vectors.py`.
+Verifier: `uibc-core` 0.5.8 (PyPI) [PROPOSAL]. Generated: 2026-11-23 by `tools/make_vectors.py`.
 Gate: `tools/run_vectors.py` — exit 1 on any deviation from the rows below.
 
 | Case | Mode | Result | Check that fires | Meaning |
@@ -22,7 +22,7 @@ A verifier that cannot be fooled costs nothing to trust; a verifier that can be 
 
 ```bash
 python tools/make_vectors.py --work vectors   # rebuild (hashes change; timestamps differ)
-python tools/run_vectors.py                   # confirm the six rows still hold
+python tools/run_vectors.py                   # confirm the eight rows still hold
 ```
 
 Rebuilding rewrites the packages, so committed hashes and a fresh rebuild will not match byte for byte — timestamps are real. The gate compares verdicts, not bytes.
