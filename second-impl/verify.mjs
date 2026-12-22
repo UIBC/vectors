@@ -255,8 +255,35 @@ function verifyPackage(dir, pinnedKeyB64) {
     let detail = 'anchor document is not resolvable';
     try {
       const ad = readJson(dir, 'evidence/anchors.json');
+      const ordered = entries.slice().sort((a, b) => {
+        const pa = String(a.path ?? ''), pb = String(b.path ?? '');
+        return pa < pb ? -1 : pa > pb ? 1 : 0;
+      });
+      const leaves = ordered.map((e) => {
+        const bytes = readFileSync(resolve(dir, 'evidence', String(e.path ?? '')));
+        return createHash('sha256').update(Buffer.concat([Buffer.from([0]), bytes])).digest();
+      });
+      const rootOf = (xs) => {
+        if (!xs.length) return Buffer.alloc(32);
+        if (xs.length === 1) return xs[0];
+        let k = 1;
+        while (k * 2 < xs.length) k *= 2;
+        const h = createHash('sha256');
+        h.update(Buffer.from([1]));
+        h.update(rootOf(xs.slice(0, k)));
+        h.update(rootOf(xs.slice(k)));
+        return h.digest();
+      };
+      const actualRoot = leaves.length ? rootOf(leaves).toString('hex') : null;
       ok = ad && ad.resolver === 'evidence-merkle' && Array.isArray(ad.anchors) && ad.anchors.length > 0;
-      detail = ok ? 'anchor document names a supported resolver' : 'resolver is missing or unsupported';
+      for (let i = 0; ok && i < ad.anchors.length; i++) {
+        const a = ad.anchors[i] || {};
+        ok = /^[0-9a-f]{64}$/.test(String(a.root ?? '')) && a.root === actualRoot &&
+          /^[0-9a-f]{64}$/.test(String(a.leaf_hash ?? '')) && Number.isInteger(a.index) &&
+          Array.isArray(a.proof) && a.proof.length > 0 && leaves[a.index] &&
+          a.leaf_hash === leaves[a.index].toString('hex');
+      }
+      detail = ok ? 'anchor document resolves to the evidence Merkle root' : 'anchor root does not resolve to this package';
     } catch (e) { detail = `anchor evidence unreadable: ${e.message}`; }
     record('S15', 'anchor event resolution', ok, detail);
   }
@@ -279,6 +306,26 @@ function verifyPackage(dir, pinnedKeyB64) {
       detail = ok ? 'receipt chain links verified' : 'receipt chain is broken';
     } catch (e) { detail = `chain evidence unreadable: ${e.message}`; }
     record('S17', 'linear receipt chain', ok, detail);
+  }
+  if (existsSync(join(dir, 'evidence', 'policies.json'))) {
+    let ok = false;
+    let detail = 'policy digest resolves to nothing';
+    try {
+      const pd = readJson(dir, 'evidence/policies.json');
+      const items = pd.policies;
+      ok = Array.isArray(items) && items.length > 0;
+      for (let i = 0; ok && i < items.length; i++) {
+        const item = items[i] || {};
+        const match = /^sha256:([0-9a-f]{64})$/.exec(String(item.digest ?? ''));
+        if (!match || typeof item.path !== 'string' || !item.path) { ok = false; break; }
+        try {
+          const body = JSON.parse(readFileSync(join(dir, item.path), 'utf8'));
+          ok = sha256hex(canon(body)) === match[1];
+        } catch { ok = false; }
+      }
+      detail = ok ? 'policy artefacts resolve to their declared SHA-256 over JCS' : 'policy digest does not resolve to the artefact';
+    } catch (e) { detail = `policy evidence unreadable: ${e.message}`; }
+    record('S18', 'policy artefact resolution', ok, detail);
   }
 
   // S7 index metadata digest
