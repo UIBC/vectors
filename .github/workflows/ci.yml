@@ -128,7 +128,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: python -m pip install --disable-pip-version-check "uibc-core==0.5.0"
+      - run: python -m pip install --disable-pip-version-check "uibc-core==0.5.0" asn1crypto cryptography
       - name: cross-implementation replay (8 matrix + 12 adversarial rows)
         run: python tools/run_crossimpl.py
       - name: implementations manifest (counts and independence labels must match the run)
