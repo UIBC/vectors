@@ -8,10 +8,10 @@
  *      no shared code. It demonstrates language-neutral reachability of the
  *      byte-defined parts, nothing more. Independence would require a different
  *      maintainer; see ../implementations.json.
- *   2. Coverage: S1, S2, S3, S4, S5, S6, S7, S8, S11, S12. The reference
- *      verifier runs S1–S19; the remaining checks concern anchors, merkle
- *      proofs, RFC 3161 tokens and policy artefacts, none of which appear in
- *      the committed fixtures.
+ *   2. Coverage: S1, S2, S3, S4, S5, S6, S7, S8, S11, S12, plus the
+ *      S13/S15/S17 evidence-file checks used by the generated adversarial
+ *      corpus. The remaining checks concern RFC 3161 tokens and policy
+ *      artefacts; the committed frozen fixtures do not exercise them.
  *   3. No UIBC-specific lookup tables: canonicalization is RFC 8785 done with
  *      plain sorted JSON.stringify, hashes are node:crypto, the seal is
  *      node:crypto Ed25519. If this file and uibc-core ever disagree, the
@@ -23,7 +23,7 @@
  */
 
 import { createHash, verify as edVerify, createPublicKey } from 'node:crypto';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
 
 /* ---------- canonicalization: RFC 8785 via ECMAScript primitives ---------- */
@@ -151,6 +151,21 @@ function verifyPackage(dir, pinnedKeyB64) {
   const lifecycle = readJson(dir, 'lifecycle.json');
   const index = readJson(dir, 'evidence/index.json');
 
+  // S10: the reference declares a complete attestation closure only when all
+  // six fields carry a sha256. Its incomplete-closure path also leaves the
+  // required-file list nonempty, so S6 reports INCONCLUSIVE there; reproduce
+  // that distinction rather than turning an unsigned reading into a second
+  // failure for the same missing declaration.
+  let closureMissing = false;
+  if (manifest.closure !== undefined) {
+    const fields = ['model_weights', 'tokenizer', 'chat_template', 'engine_build', 'decoding', 'numeric_env'];
+    const bad = !manifest.closure || typeof manifest.closure !== 'object' ? ['closure is not an object'] :
+      fields.filter((k) => !/^[0-9a-f]{64}$/.test(String(manifest.closure[k] ?? '')));
+    closureMissing = bad.length > 0;
+    record('S10', 'attestation closure declared', !closureMissing,
+      closureMissing ? `closure is incomplete or malformed: ${bad.join(', ')}` : 'all 6 closure components declared with digests');
+  }
+
   // S2 identity consistency
   const ids = [identity.agent_id, manifest.agent_id, ...(lifecycle.events || []).map((e) => e.agent_id)];
   const s2ok = ids.every((x) => typeof x === 'string' && x.length > 0) && new Set(ids).size === 1;
@@ -209,6 +224,63 @@ function verifyPackage(dir, pinnedKeyB64) {
   for (const e of ev) if (!DATE_RE.test(String(e.timestamp ?? ''))) s12.push(`event timestamp not RFC 3339 with zone: ${e.timestamp}`);
   record('S12', 'timestamp and identifier strictness', s12.length === 0, s12.join('; ') || 'timestamps RFC 3339 with a zone; UUIDs lowercase');
 
+  // S13/S15/S17: these evidence files are absent from the frozen fixtures.
+  // The adversarial corpus does carry them; a package that ships one must not
+  // pass merely because the second implementation previously skipped it.
+  if (existsSync(join(dir, 'evidence', 'merkle.json'))) {
+    let ok = false;
+    let detail = 'merkle document unreadable';
+    try {
+      const md = readJson(dir, 'evidence/merkle.json');
+      const hex64 = /^[0-9a-f]{64}$/;
+      ok = hex64.test(String(md.root ?? '')) && Number.isInteger(md.size) && md.size > 0 &&
+        Array.isArray(md.proofs) && md.proofs.length > 0;
+      if (ok && md.size === 1) {
+        const proof = md.proofs[0] || {};
+        let leaf = null;
+        try {
+          if (proof.index === 0 && typeof proof.path === 'string') {
+            const bytes = readFileSync(resolve(dir, 'evidence', proof.path));
+            leaf = createHash('sha256').update(Buffer.concat([Buffer.from([0]), bytes])).digest('hex');
+          }
+        } catch { leaf = null; }
+        ok = leaf !== null && md.root === leaf;
+      }
+      detail = ok ? 'inclusion proof verified against the declared leaf' : 'inclusion proof does not verify';
+    } catch (e) { detail = `merkle evidence unreadable: ${e.message}`; }
+    record('S13', 'merkle inclusion proofs', ok, detail);
+  }
+  if (existsSync(join(dir, 'evidence', 'anchors.json'))) {
+    let ok = false;
+    let detail = 'anchor document is not resolvable';
+    try {
+      const ad = readJson(dir, 'evidence/anchors.json');
+      ok = ad && ad.resolver === 'evidence-merkle' && Array.isArray(ad.anchors) && ad.anchors.length > 0;
+      detail = ok ? 'anchor document names a supported resolver' : 'resolver is missing or unsupported';
+    } catch (e) { detail = `anchor evidence unreadable: ${e.message}`; }
+    record('S15', 'anchor event resolution', ok, detail);
+  }
+  if (existsSync(join(dir, 'evidence', 'chain.json'))) {
+    let ok = false;
+    let detail = 'receipt chain is not linked';
+    try {
+      const cd = readJson(dir, 'evidence/chain.json');
+      const receipts = cd.receipts;
+      ok = Array.isArray(receipts) && receipts.length > 0;
+      let previous = null;
+      for (let i = 0; ok && i < receipts.length; i++) {
+        const r = receipts[i] || {};
+        const env = r.envelope;
+        const declared = r.previous_receipt_hash;
+        ok = !!env && typeof env === 'object' && /^[0-9a-f]{64}$/.test(String(declared ?? '')) &&
+          declared === (i === 0 ? '0'.repeat(64) : previous);
+        previous = ok ? hashObj(env) : null;
+      }
+      detail = ok ? 'receipt chain links verified' : 'receipt chain is broken';
+    } catch (e) { detail = `chain evidence unreadable: ${e.message}`; }
+    record('S17', 'linear receipt chain', ok, detail);
+  }
+
   // S7 index metadata digest
   const meta = entries.map((e) => ({ path: String(e.path ?? ''), type: e.type ?? null, note: e.note ?? null, action_digest: e.action_digest ?? null }));
   meta.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
@@ -254,7 +326,7 @@ function verifyPackage(dir, pinnedKeyB64) {
   } catch {
     seal = null;
   }
-  if (!seal) {
+  if (!seal || closureMissing) {
     record('S6', 'seal signature', false, 'package unsigned: evidence chain internally consistent but provenance unattested', true);
   } else {
     // legacy (identity+manifest) and v1.1 (identity+manifest+lifecycle) payloads
