@@ -38,7 +38,7 @@
       "repository": "https://github.com/UIBC/vectors/tree/main/second-impl",
       "role": "public-corpus-replay",
       "independence": "same-maintainer",
-      "checks": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S11", "S12", "S13", "S15", "S17"],
+      "checks": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S11", "S12", "S13", "S15", "S17", "S18"],
       "scored_in_this_run": true,
       "evidence_source": "interop-results.json (this repository)",
       "coverage_note": "Exists so the public corpus can be replayed with Node alone, without Python and without reading a second repository. It is not an improvement on verify-js; it is reachability."
@@ -59,10 +59,10 @@
   "evidence": {
     "runner": "tools/run_crossimpl.py",
     "results": "interop-results.json",
-    "rows": 27,
-    "verdicts_agree": 27,
-    "check_comparisons": 255,
-    "checks_agree": 255,
+    "rows": 28,
+    "verdicts_agree": 28,
+    "check_comparisons": 266,
+    "checks_agree": 266,
     "last_run": "2026-12-22",
     "note": "The four counts are recomputed from interop-results.json by tools/check_implementations.py; a stale number fails CI instead of impressing a reader."
   },
@@ -77,7 +77,7 @@
   ],
   "what_this_manifest_cannot_say": [
     "that any implementation is secure or competent",
-    "that the corpus is complete - 27 rows is a floor, not a proof",
+    "that the corpus is complete - 28 rows is a floor, not a proof",
     "that agreement among same-maintainer implementations is corroboration; it is convergence"
   ],
   "how_to_add_an_external_implementation": {
@@ -88,4 +88,3 @@
     "5": "Nothing here certifies a product."
   }
 }
-

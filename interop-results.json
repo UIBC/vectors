@@ -1,10 +1,10 @@
 {
   "contract_version": "uibc-interop-results/1",
-  "generated_at": "2026-12-22T00:04:29Z",
+  "generated_at": "2026-12-22T00:11:26Z",
   "corpus": {
     "vector_set": "UIBC/vectors",
     "fixtures": 6,
-    "cases": 27
+    "cases": 28
   },
   "implementations": [
     {
@@ -19,17 +19,17 @@
       "language": "JavaScript (Node 22)",
       "role": "second-implementation",
       "independence": "same-maintainer",
-      "scope": "S1,S2,S3,S4,S5,S6,S7,S8,S11,S12,S13,S15,S17"
+      "scope": "S1,S2,S3,S4,S5,S6,S7,S8,S11,S12,S13,S15,S17,S18"
     }
   ],
   "verdict_agreement": {
-    "rows": 27,
-    "agree": 27,
+    "rows": 28,
+    "agree": 28,
     "disagree": 0
   },
   "check_agreement": {
-    "compared": 255,
-    "agree": 255
+    "compared": 266,
+    "agree": 266
   },
   "rows": [
     {
@@ -711,6 +711,36 @@
         "S8": true,
         "S11": true,
         "S12": true
+      }
+    },
+    {
+      "id": "policy-unresolved",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true,
+        "S18": true
       }
     },
     {
