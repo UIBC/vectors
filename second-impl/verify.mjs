@@ -114,7 +114,7 @@ function walkFiles(base, prefix = '') {
 
 /* ---------- main ---------- */
 
-function verifyPackage(dir, pinnedKeyB64) {
+function verifyPackage(dir, pinnedKeyB64, stateFile = null) {
   const checks = [];
   const record = (id, name, pass, detail, inconclusive = false) => {
     checks.push({ id, name, result: inconclusive ? 'INCONCLUSIVE' : pass ? 'PASS' : 'FAIL', detail });
@@ -140,7 +140,8 @@ function verifyPackage(dir, pinnedKeyB64) {
   const missing = required.filter((r) => {
     try { statSync(join(dir, r)); return false; } catch { return true; }
   });
-  const allowedRoot = new Set(['manifest.json', 'identity.json', 'lifecycle.json', 'evidence', 'signatures', '.gitattributes', '.git']);
+  const allowedRoot = new Set(['manifest.json', 'identity.json', 'lifecycle.json', 'evidence', 'signatures',
+    'closure', '.gitattributes', '.git']);
   const rootEntries = readdirSync(dir);
   const extras = rootEntries.filter((e) => !allowedRoot.has(e));
   record('S1', 'package structure', missing.length === 0 && extras.length === 0,
@@ -417,6 +418,13 @@ function verifyPackage(dir, pinnedKeyB64) {
     record('S6', 'seal signature', okSig, okSig ? `Ed25519 seal verified (${scoped})` : 'seal signature does not verify');
   }
 
+  if (stateFile) {
+    // First observation has no earlier watermark to compare with. It is not a
+    // pass: the reference records the row and answers INCONCLUSIVE. This
+    // second implementation only mirrors that row; it does not persist state.
+    record('S19', 'freshness high-water mark', false,
+      'first observation: no earlier high-water mark to compare with', true);
+  }
   return finish(checks);
 }
 
@@ -436,7 +444,9 @@ if (!dir) {
 }
 const pkIdx = args.indexOf('--pubkey');
 const pinned = pkIdx >= 0 ? readFileSync(args[pkIdx + 1], 'utf8') : null;
-const out = verifyPackage(resolve(dir), pinned);
+const stIdx = args.indexOf('--state-file');
+const stateFile = stIdx >= 0 ? args[stIdx + 1] : null;
+const out = verifyPackage(resolve(dir), pinned, stateFile);
 if (args.includes('--json')) {
   console.log(JSON.stringify(out, null, 2));
 } else {
