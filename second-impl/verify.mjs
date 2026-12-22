@@ -140,7 +140,8 @@ function verifyPackage(dir, pinnedKeyB64) {
   const missing = required.filter((r) => {
     try { statSync(join(dir, r)); return false; } catch { return true; }
   });
-  const allowedRoot = new Set(['manifest.json', 'identity.json', 'lifecycle.json', 'evidence', 'signatures', '.gitattributes', '.git']);
+  const allowedRoot = new Set(['manifest.json', 'identity.json', 'lifecycle.json', 'evidence', 'signatures',
+    'closure', '.gitattributes', '.git']);
   const rootEntries = readdirSync(dir);
   const extras = rootEntries.filter((e) => !allowedRoot.has(e));
   record('S1', 'package structure', missing.length === 0 && extras.length === 0,
