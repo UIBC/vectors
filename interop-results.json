@@ -1,10 +1,10 @@
 {
   "contract_version": "uibc-interop-results/1",
-  "generated_at": "2026-11-24T13:53:29Z",
+  "generated_at": "2026-12-22T00:04:29Z",
   "corpus": {
     "vector_set": "UIBC/vectors",
     "fixtures": 6,
-    "cases": 20
+    "cases": 27
   },
   "implementations": [
     {
@@ -19,17 +19,17 @@
       "language": "JavaScript (Node 22)",
       "role": "second-implementation",
       "independence": "same-maintainer",
-      "scope": "S1,S2,S3,S4,S5,S6,S7,S8,S11,S12"
+      "scope": "S1,S2,S3,S4,S5,S6,S7,S8,S11,S12,S13,S15,S17"
     }
   ],
   "verdict_agreement": {
-    "rows": 20,
-    "agree": 20,
+    "rows": 27,
+    "agree": 27,
     "disagree": 0
   },
   "check_agreement": {
-    "compared": 182,
-    "agree": 182
+    "compared": 255,
+    "agree": 255
   },
   "rows": [
     {
@@ -492,6 +492,212 @@
         "impl": "uibc-js/0.1",
         "result": "INCONCLUSIVE",
         "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true
+      }
+    },
+    {
+      "id": "head-pin-wrong",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "PASS",
+        "rc": 0
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "PASS",
+        "rc": 0
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true
+      }
+    },
+    {
+      "id": "closure-incomplete",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true
+      }
+    },
+    {
+      "id": "base64-improper",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true
+      }
+    },
+    {
+      "id": "merkle-bad-proof",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true,
+        "S13": true
+      }
+    },
+    {
+      "id": "chain-broken",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true,
+        "S17": true
+      }
+    },
+    {
+      "id": "anchor-unresolved",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "FAIL",
+        "rc": 1
+      },
+      "agree": true,
+      "per_check_agree": {
+        "S1": true,
+        "S2": true,
+        "S3": true,
+        "S4": true,
+        "S5": true,
+        "S6": true,
+        "S7": true,
+        "S8": true,
+        "S11": true,
+        "S12": true,
+        "S15": true
+      }
+    },
+    {
+      "id": "state-unreadable",
+      "group": "adversarial",
+      "mode": "open",
+      "expected": "must not PASS",
+      "reference": {
+        "impl": "uibc-core-verifier",
+        "result": "PASS",
+        "rc": 0
+      },
+      "second_impl": {
+        "impl": "uibc-js/0.1",
+        "result": "PASS",
+        "rc": 0
       },
       "agree": true,
       "per_check_agree": {

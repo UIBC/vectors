@@ -8,7 +8,7 @@ What this proves, and what it does not
 It proves that the byte-level rules (RFC 8785 canonicalization, sha256 roots,
 Ed25519 seals, strict JSON scanning) are stated precisely enough that a
 different language, zero dependencies, no shared code, lands on the same
-verdict for 20 cases - the 8 frozen matrix rows plus the 12 adversarial
+verdict for 27 cases - the 8 frozen matrix rows plus the 19 adversarial
 packages.
 
 It does NOT prove independence: second-impl/verify.mjs is written by the same
@@ -42,7 +42,8 @@ OWNER_PUB = os.path.join(ROOT, "keys", "owner.key.pub")
 
 # checks the second implementation claims to cover; everything else is out of
 # its declared scope and must not be scored as agreement.
-SECOND_IMPL_SCOPE = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S11", "S12"]
+SECOND_IMPL_SCOPE = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S11", "S12",
+                     "S13", "S15", "S17"]
 
 
 def reference_verify(path, extra):
