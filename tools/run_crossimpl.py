@@ -64,6 +64,10 @@ def second_verify(path, extra):
     cmd = ["node", NODE_IMPL, path, "--json"]
     if "--pubkey" in extra:
         cmd += ["--pubkey", extra[extra.index("--pubkey") + 1]]
+    if "--expect-head" in extra:
+        cmd += ["--expect-head", extra[extra.index("--expect-head") + 1]]
+    if "--state-file" in extra:
+        cmd += ["--state-file", extra[extra.index("--state-file") + 1]]
     p = subprocess.run(cmd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     try:
@@ -105,6 +109,7 @@ def main():
     check_disagreements = []
     with tempfile.TemporaryDirectory() as tmp:
         for row in build_rows(tmp):
+            rv.reset_row_state(row["extra"])
             rc1, res1, chk1 = reference_verify(row["path"], row["extra"])
             rc2, res2, chk2, err2 = second_verify(row["path"], row["extra"])
             agree = res1 == res2

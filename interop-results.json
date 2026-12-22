@@ -1,6 +1,6 @@
 {
   "contract_version": "uibc-interop-results/1",
-  "generated_at": "2026-12-22T00:18:36Z",
+  "generated_at": "2026-12-22T00:25:01Z",
   "corpus": {
     "vector_set": "UIBC/vectors",
     "fixtures": 6,
@@ -304,13 +304,13 @@
       "expected": "INCONCLUSIVE",
       "reference": {
         "impl": "uibc-core-verifier",
-        "result": "PASS",
-        "rc": 0
+        "result": "INCONCLUSIVE",
+        "rc": 1
       },
       "second_impl": {
         "impl": "uibc-js/0.1",
-        "result": "PASS",
-        "rc": 0
+        "result": "INCONCLUSIVE",
+        "rc": 1
       },
       "agree": true,
       "per_check_agree": {
