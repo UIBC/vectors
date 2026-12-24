@@ -3,27 +3,34 @@
 
 This does NOT implement the relation rules. It checks that a fixture file carries
 what a checker would need, and it refuses to certify anything beyond that.
+
+The outcome vocabulary is read from the fixture file itself (`outcome_vocabulary`),
+not hard-coded here: a validator with its own private vocabulary would disagree
+with the data it is supposed to check, which is how a green check starts lying.
 """
 import json
 import sys
 
-VOCAB = {"ACCEPT", "REJECT_WITH_REASON", "UNKNOWN", "NOT_APPLICABLE"}
 REQUIRED_CASE = {"id", "rule", "records", "asserted", "evaluation_time", "expect"}
 REQUIRED_RECORD = {"digest", "kind", "assertion_time"}
+ABSENT_OK = {"EMPTY"}  # a case may state that there is no relation to assert
 
 
 def check(path):
     d = json.load(open(path, encoding="utf-8"))
+    vocab = set(d.get("outcome_vocabulary") or [])
     cases = d.get("cases") or []
     problems = []
     seen = set()
+    if not vocab:
+        problems.append("file declares no outcome_vocabulary")
     for i, c in enumerate(cases):
         tag = c.get("id") or f"#{i}"
         miss = REQUIRED_CASE - set(c)
         if miss:
             problems.append(f"{tag}: missing {sorted(miss)}")
-        if c.get("expect") not in VOCAB:
-            problems.append(f"{tag}: expect {c.get('expect')!r} not in {sorted(VOCAB)}")
+        if vocab and c.get("expect") not in vocab:
+            problems.append(f"{tag}: expect {c.get('expect')!r} not in declared vocabulary")
         if tag in seen:
             problems.append(f"{tag}: duplicate id")
         seen.add(tag)
@@ -35,7 +42,7 @@ def check(path):
             if not (dg.startswith("sha256:") and len(dg) == 71):
                 problems.append(f"{tag}: malformed digest {dg[:24]!r}")
         a = c.get("asserted") or {}
-        if not a.get("type") or not a.get("target"):
+        if tag not in ABSENT_OK and (not a.get("type") or not a.get("target")):
             problems.append(f"{tag}: asserted relation lacks type or target")
     if d.get("case_count") != len(cases):
         problems.append(f"case_count {d.get('case_count')} != {len(cases)}")
