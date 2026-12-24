@@ -1,0 +1,614 @@
+{
+ "schema": "lgd/verdict-relations-vectors/0",
+ "generated_at": "2026-12-24",
+ "source_document": "draft-zhao-verdict-relations-00",
+ "source_sections": [
+  "4",
+  "5",
+  "6"
+ ],
+ "outcome_vocabulary": [
+  "ACCEPT",
+  "ACCEPT_WITH_FINDING",
+  "REJECT_WITH_REASON",
+  "NOT_EVALUABLE"
+ ],
+ "note": "判词只用正文能逐字落地的四个；六值 LGD 判词到本四值的映射不在本向量集内假装已定。",
+ "case_count": 17,
+ "cases": [
+  {
+   "id": "R1.neg",
+   "rule": "R1",
+   "expect": "REJECT_WITH_REASON",
+   "why": "新证据早于它所跟随的撤回",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "reinstate",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "re-assessed",
+    "fresh_evidence_time": "2026-01-10T00:00:00Z",
+    "withdrawn_at": "2026-02-01T00:00:00Z",
+    "returns_to_highest": false
+   }
+  },
+  {
+   "id": "R1.pos",
+   "rule": "R1",
+   "expect": "ACCEPT",
+   "why": "新证据晚于撤回",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "reinstate",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "re-assessed",
+    "fresh_evidence_time": "2026-03-01T00:00:00Z",
+    "withdrawn_at": "2026-02-01T00:00:00Z",
+    "returns_to_highest": false
+   }
+  },
+  {
+   "id": "R2.neg",
+   "rule": "R2",
+   "expect": "REJECT_WITH_REASON",
+   "why": "回到最高站位却无依据",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "reinstate",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "",
+    "returns_to_highest": true,
+    "fresh_evidence_time": "2026-03-01T00:00:00Z",
+    "withdrawn_at": "2026-02-01T00:00:00Z"
+   }
+  },
+  {
+   "id": "R2.pos",
+   "rule": "R2",
+   "expect": "ACCEPT",
+   "why": "回到最高站位且有依据",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "reinstate",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "evidence E1 re-verified at 2026-03-01",
+    "returns_to_highest": true,
+    "fresh_evidence_time": "2026-03-01T00:00:00Z",
+    "withdrawn_at": "2026-02-01T00:00:00Z"
+   }
+  },
+  {
+   "id": "R3.neg",
+   "rule": "R3",
+   "expect": "REJECT_WITH_REASON",
+   "why": "替代关系未指名被替代的判定",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "supersede",
+    "target": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "new run",
+    "names_superseded": []
+   }
+  },
+  {
+   "id": "R3.pos",
+   "rule": "R3",
+   "expect": "ACCEPT",
+   "why": "替代关系指名了被替代的判定",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "supersede",
+    "target": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "new run",
+    "names_superseded": [
+     "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ]
+   }
+  },
+  {
+   "id": "R4.neg",
+   "rule": "R4",
+   "expect": "REJECT_WITH_REASON",
+   "why": "撤回把派生判定删掉而不是降级",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "revoke",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "upstream revoked",
+    "deletes": true
+   }
+  },
+  {
+   "id": "R4.pos",
+   "rule": "R4",
+   "expect": "ACCEPT",
+   "why": "撤回把派生判定降级",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "revoke",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "upstream revoked",
+    "deletes": false
+   }
+  },
+  {
+   "id": "R5.neg",
+   "rule": "R5",
+   "expect": "REJECT_WITH_REASON",
+   "why": "过期是对断言时刻而不是评估时刻主张",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "expire",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "ttl",
+    "asserted_against": "assertion_time"
+   }
+  },
+  {
+   "id": "R5.pos",
+   "rule": "R5",
+   "expect": "ACCEPT",
+   "why": "过期是对评估时刻主张",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "expire",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "ttl",
+    "asserted_against": "evaluation_time"
+   }
+  },
+  {
+   "id": "R6.neg",
+   "rule": "R6",
+   "expect": "REJECT_WITH_REASON",
+   "why": "重锚直接复用旧结果、没有新判定",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "re_anchor",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "subject moved",
+    "reuses_earlier_result": true,
+    "new_verdict": null
+   }
+  },
+  {
+   "id": "R6.pos",
+   "rule": "R6",
+   "expect": "ACCEPT",
+   "why": "重锚带新判定",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "re_anchor",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "basis": "subject moved",
+    "reuses_earlier_result": false,
+    "new_verdict": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+   }
+  },
+  {
+   "id": "R7.neg",
+   "rule": "R7",
+   "expect": "REJECT_WITH_REASON",
+   "why": "两个摘要之一解析不出来",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": false
+    }
+   ],
+   "asserted": {
+    "type": "supersede",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "new run",
+    "names_superseded": [
+     "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ]
+   }
+  },
+  {
+   "id": "R7.pos",
+   "rule": "R7",
+   "expect": "ACCEPT",
+   "why": "两个摘要都解析得出来",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "supersede",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "new run",
+    "names_superseded": [
+     "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ]
+   }
+  },
+  {
+   "id": "R8.neg",
+   "rule": "R8",
+   "expect": "ACCEPT_WITH_FINDING",
+   "why": "同一判定被第二次替代：结构合法但必须报 finding",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "supersede",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "second producer",
+    "names_superseded": [
+     "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    "already_superseded_by": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+   }
+  },
+  {
+   "id": "NOBASIS",
+   "rule": "R0",
+   "expect": "REJECT_WITH_REASON",
+   "why": "关系记录没有依据——不是弱关系，是不成立",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [
+    {
+     "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    },
+    {
+     "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+     "kind": "verdict",
+     "result": "FAIL",
+     "rank": 0,
+     "derived_from": null,
+     "assertion_time": "2026-01-01T00:00:00Z",
+     "resolves": true
+    }
+   ],
+   "asserted": {
+    "type": "supersede",
+    "target": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "causing": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "basis": "",
+    "names_superseded": [
+     "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ]
+   }
+  },
+  {
+   "id": "EMPTY",
+   "rule": "R0",
+   "expect": "NOT_EVALUABLE",
+   "why": "零条关系记录不许报 pass",
+   "evaluation_time": "2026-12-24T00:00:00Z",
+   "records": [],
+   "asserted": {
+    "type": null
+   }
+  }
+ ]
+}
