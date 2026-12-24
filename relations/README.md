@@ -11,11 +11,16 @@ nothing about whether such a checker exists here.
 | file | what it is | what it is not |
 |---|---|---|
 | `vectors.json` | 17 cases tagged `R1`–`R8`, `NOBASIS`, `EMPTY`; each carries the records it references, the asserted relation, the evaluation time and the expected outcome | not a normative source; the rules live in the draft's §5 |
-| `validate_fixtures.py` | structural validator: id, rule, records, asserted relation, evaluation time, and an outcome from the four-value vocabulary; well-formed digests | not a relation engine; it does not decide R1–R8 |
+| `validate_fixtures.py` | structural validator: id, rule, records, asserted relation (absent only for `EMPTY`), evaluation time, an outcome from the vocabulary **declared in the file**, well-formed digests | not a relation engine; it does not decide R1–R8 |
 
-Outcome vocabulary, as in the draft: `ACCEPT`, `REJECT_WITH_REASON`, `UNKNOWN`,
-`NOT_APPLICABLE`. The mapping from the six-value LGD verdict vocabulary to these
-four is deliberately **not** asserted here.
+Outcome vocabulary, as declared by `vectors.json` itself:
+
+`ACCEPT`, `ACCEPT_WITH_FINDING`, `REJECT_WITH_REASON`, `NOT_EVALUABLE`.
+
+The validator reads that list from the file rather than hard-coding one, because a
+validator with a private vocabulary silently disagrees with the data it is meant
+to check — which is how a green check starts lying. The mapping from the six-value
+LGD verdict vocabulary to these outcomes is deliberately **not** asserted here.
 
 ## What is deliberately missing
 
